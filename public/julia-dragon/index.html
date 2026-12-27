@@ -68,7 +68,7 @@ panel.onclick=e=>{
   const q=deck[round],n=Number(a.slice(3));if(rejected.has(n))return;
   
   stopClip();
-  if(n===q.correct){solved=true;if(q.prep){render();readout(q.yes+' Noch kein Angriff.');return;}boss--;tone(98,.32,.048);if(!boss){render();return;}render();fx('boss');readout(q.yes+' Der Drache verliert 1 HP.');return}
+  if(n===q.correct){solved=true;if(q.prep){render();readout(q.yes);return;}boss--;tone(98,.32,.048);if(!boss){render();return;}render();fx('boss');readout(q.yes+' Der Drache verliert 1 HP.');return}
   hero--;rejected.add(n);arenaPaint();fx('player');tone(52,.25,.035);if(!hero){render();readout(q.no);return;}if(q.mode==='music'){render();fx('player')}else e.target.closest('[data-act]').disabled=true;readout(q.no+' Du verlierst 1 HP. Versuch’s nochmal!');
  }
 };
